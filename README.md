@@ -1,7 +1,7 @@
 # ML with Python - Learning Journey
 
 A practical 30-day learning journey based on *Introduction to Machine Learning with Python: A Guide for Data Scientists* by Andreas C. Müller and Sarah Guido.
-
+s
 This repository documents my learning through Python experiments, practical exercises, notes, and small machine-learning projects. The goal is to understand the concepts, explore the tools, and apply what I learn through implementation rather than simply reproduce the textbook.
 
 ## Learning Objectives
@@ -13,6 +13,7 @@ This repository documents my learning through Python experiments, practical exer
 - Learn how to inspect, convert, and prepare data for machine-learning tasks.
 - Understand training data, test data, and model evaluation.
 - Build classification models using scikit-learn.
+- Understand supervised-learning tasks, model generalization, overfitting, and underfitting.
 - Maintain practical notes and code examples throughout the learning journey.
 
 ## Technologies and Libraries
@@ -72,6 +73,7 @@ This repository documents my learning through Python experiments, practical exer
 │   ├── day-06-training-and-test-data.md
 │   ├── day-07-first-things-first-look-at-your-data.md
 │   ├── day-08-building-your-first-model-knn.md
+│   ├── day-09-supervised-learning-classification-regression-generalization.md
 │   └── chapter-01-summary-and-outlook.md
 │
 └── Projects/
@@ -79,7 +81,7 @@ This repository documents my learning through Python experiments, practical exer
         └── main.py
 ```
 
-The structure represents the organisation of the learning exercises and projects. Update the tree whenever files or folders are renamed, added, or removed.
+The tree reflects the project structure recorded during the learning journey. Keep it consistent with the actual filenames and folders in the repository as the project changes.
 
 ## Environment Setup
 
@@ -113,9 +115,7 @@ Run the package verification script:
 python test_ml_packages.py
 ```
 
-### Creating a New Virtual Environment
-
-If a virtual environment does not already exist:
+If the virtual environment has not been created yet:
 
 ```powershell
 python -m venv .venv
@@ -127,9 +127,9 @@ Always activate `.venv` before installing or using the project's dependencies. P
 
 ## Learning Documentation
 
-The `notes/` directory contains separate Markdown files documenting the concepts, explanations, practical exercises, observations, and questions from the learning journey.
+The `notes/` directory contains separate Markdown files documenting concepts, explanations, practical exercises, observations, and questions from the learning journey.
 
-The documentation includes:
+The notes cover:
 
 - Machine-learning fundamentals and problem understanding.
 - Python libraries and the data science ecosystem.
@@ -137,15 +137,14 @@ The documentation includes:
 - Understanding samples, features, and target labels.
 - Training and test data preparation.
 - Building and evaluating a K-Nearest Neighbors classifier.
-- A consolidated summary and outlook for Chapter 1.
+- Supervised learning, classification, regression, generalization, overfitting, and underfitting.
+- Consolidated chapter summaries and future learning directions.
 
-The numbered daily notes follow the book's learning sequence. They serve as individual study records, while the README provides an overview of the overall project.
+The numbered daily notes are individual study records. The README provides an overview of the project rather than a day-by-day progress checklist.
 
 ## Practical Work: Iris Classification
 
 The Iris dataset is used as an introductory example to understand the supervised machine-learning workflow.
-
-The project explores the following stages:
 
 ### 1. Dataset Exploration
 
@@ -153,7 +152,7 @@ Load the Iris dataset using scikit-learn and inspect its description, feature na
 
 ### 2. Data Conversion and Inspection
 
-Practise arranging the dataset into a readable and structured format for easier inspection and understanding.
+Practise arranging the dataset in a readable, structured format for easier inspection and understanding.
 
 Related exercise:
 
@@ -163,12 +162,10 @@ Related exercise:
 
 Use `train_test_split()` from `sklearn.model_selection` to divide the feature data and corresponding labels into training and test sets.
 
-The default split reserves approximately:
+With the default 25% test size, the 150-sample Iris dataset produces:
 
-- 75% of the samples for training.
-- 25% of the samples for testing.
-
-For the 150-sample Iris dataset, this produces 112 training samples and 38 test samples, each containing four features.
+- Training data: 112 samples with four features.
+- Test data: 38 samples with four features.
 
 Related exercise:
 
@@ -184,7 +181,7 @@ The initial experiment uses:
 knn = KNeighborsClassifier(n_neighbors=1)
 ```
 
-The model learns from the training data using `fit()`.
+The model is trained using `fit()` with the training features and labels.
 
 Related exercise:
 
@@ -192,15 +189,11 @@ Related exercise:
 
 ### 5. Making Predictions
 
-Use `predict()` to classify a new flower based on its four measurements.
-
-The predicted numerical label can be converted into a readable species name using the dataset's `target_names`.
+Use `predict()` to classify a new flower based on its four measurements. The predicted numerical label can be converted into a readable species name using the dataset's `target_names`.
 
 ### 6. Evaluating Model Performance
 
 Evaluate the classifier using the held-out test data.
-
-Two approaches are demonstrated:
 
 ```python
 y_pred = knn.predict(X_test)
@@ -218,7 +211,7 @@ Alternatively, use:
 knn.score(X_test, y_test)
 ```
 
-Both approaches calculate the classification accuracy on the supplied test data.
+Both approaches calculate classification accuracy on the supplied test data.
 
 Related exercise:
 
@@ -226,20 +219,38 @@ Related exercise:
 
 The current KNN experiment uses one nearest neighbor as an introductory example. Its performance is not evidence that this setting is optimal for every classification problem.
 
+## Current Learning Focus: Supervised Learning
+
+Chapter 2 introduces supervised learning and the ideas needed to understand different algorithms.
+
+### Classification
+
+Classification predicts a category or class label from a set of possible outcomes. Binary classification has two classes, often called positive and negative. Multiclass classification has more than two possible classes.
+
+### Regression
+
+Regression predicts a numerical quantity, such as an estimated value on a continuous scale.
+
+### Generalization
+
+Generalization is a model's ability to make useful predictions on new, previously unseen data.
+
+### Overfitting and Underfitting
+
+- **Overfitting:** A model learns training-specific details or noise and performs worse on unseen data.
+- **Underfitting:** A model is too simple to capture important patterns and performs poorly even on its training data.
+
+### Model Complexity and Data Size
+
+Model complexity needs to be considered in relation to the amount and quality of the available training data. More diverse, representative examples can help support more complex models. Repeating the same or nearly identical examples does not provide the same new information as collecting varied examples.
+
+The current Chapter 2 work is theory-focused. No new code was written for these topics in the latest study session.
+
 ## Chapter 1 - Key Takeaways
 
-Chapter 1 introduces the foundations of a machine-learning workflow, from understanding a problem and its data to training a model and evaluating its predictions.
+Chapter 1 introduced the foundations of a machine-learning workflow, from understanding a problem and its data to preparing a dataset, training a model, making predictions, and evaluating performance.
 
-The Iris classification exercise brings together the main concepts:
-
-- Understanding the machine-learning task.
-- Inspecting datasets and identifying features and target labels.
-- Preparing and splitting data.
-- Training a classification model.
-- Making predictions using new data.
-- Evaluating model performance.
-
-A more detailed summary and future learning direction are documented in:
+The Iris classification exercise connected these concepts through a practical example. A consolidated summary and outlook are documented in:
 
 `notes/chapter-01-summary-and-outlook.md`
 
@@ -247,9 +258,8 @@ A more detailed summary and future learning direction are documented in:
 
 - Keep `.venv/` out of version control. It is a local Python environment and should be excluded through `.gitignore`.
 - Never commit passwords, API keys, access tokens, or sensitive `.env` files.
-- Do not upload scanned textbook pages or redistribute copyrighted book content.
-- Write learning notes in your own words and cite the book as the source.
-- Commit useful code examples, diagrams, and generated visualisations created during the learning process.
+- Do not upload scanned textbook pages or redistribute copyrighted book content. Write learning notes in your own words and cite the book as the learning source.
+- Commit useful code examples, diagrams, and generated visualisations created during the project.
 - Keep code, study notes, and larger practical projects organised in their respective directories.
 
 ## Reference
