@@ -1,7 +1,7 @@
 # ML with Python - Learning Journey
 
 A practical 30-day learning journey based on *Introduction to Machine Learning with Python: A Guide for Data Scientists* by Andreas C. Müller and Sarah Guido.
-s
+
 This repository documents my learning through Python experiments, practical exercises, notes, and small machine-learning projects. The goal is to understand the concepts, explore the tools, and apply what I learn through implementation rather than simply reproduce the textbook.
 
 ## Learning Objectives
@@ -14,6 +14,7 @@ This repository documents my learning through Python experiments, practical exer
 - Understand training data, test data, and model evaluation.
 - Build classification models using scikit-learn.
 - Understand supervised-learning tasks, model generalization, overfitting, and underfitting.
+- Explore classification and regression datasets.
 - Maintain practical notes and code examples throughout the learning journey.
 
 ## Technologies and Libraries
@@ -52,6 +53,9 @@ This repository documents my learning through Python experiments, practical exer
 │       └── train-model/
 │           └── main.py
 │
+├── sample/
+│   └── breast_cancer.py
+│
 ├── libraries/
 │   ├── 1-numpy/
 │   ├── 2-scipy/
@@ -65,23 +69,28 @@ This repository documents my learning through Python experiments, practical exer
 ├── notebooks/
 │
 ├── notes/
-│   ├── day-01-introduction-to-machine-learning.md
-│   ├── day-02-task-data-and-python-ecosystem.md
-│   ├── day-03-jupyter-and-library-practice.md
-│   ├── day-04-pandas-and-python-environment.md
-│   ├── day-05-exploring-the-iris-dataset.md
-│   ├── day-06-training-and-test-data.md
-│   ├── day-07-first-things-first-look-at-your-data.md
-│   ├── day-08-building-your-first-model-knn.md
-│   ├── day-09-supervised-learning-classification-regression-generalization.md
-│   └── chapter-01-summary-and-outlook.md
+│   ├── README.md
+│   ├── chapter-1/
+│   │   ├── chapter-01-summary-and-outlook.md
+│   │   ├── day-01-introduction-to-machine-learning.md
+│   │   ├── day-02-task-data-and-python-ecosystem.md
+│   │   ├── day-03-jupyter-and-library-practice.md
+│   │   ├── day-04-pandas-and-python-environment.md
+│   │   ├── day-05-exploring-the-iris-dataset.md
+│   │   ├── day-06-training-and-test-data.md
+│   │   ├── day-07-first-things-first-look-at-your-data.md
+│   │   └── day-08-building-your-first-model-knn.md
+│   │
+│   └── chapter-2/
+│       ├── day-09-supervised-learning-classification-regression-generalization.md
+│       └── day-10-exploring-sample-datasets.md
 │
 └── Projects/
     └── FirstProject-Iris-Species-Detection/
         └── main.py
 ```
 
-The tree reflects the project structure recorded during the learning journey. Keep it consistent with the actual filenames and folders in the repository as the project changes.
+The repository structure reflects the current organisation of the learning exercises and projects. Update the tree whenever files or folders are renamed, added, or removed.
 
 ## Environment Setup
 
@@ -115,6 +124,8 @@ Run the package verification script:
 python test_ml_packages.py
 ```
 
+### Creating a New Virtual Environment
+
 If the virtual environment has not been created yet:
 
 ```powershell
@@ -127,20 +138,38 @@ Always activate `.venv` before installing or using the project's dependencies. P
 
 ## Learning Documentation
 
-The `notes/` directory contains separate Markdown files documenting concepts, explanations, practical exercises, observations, and questions from the learning journey.
+The `notes/` directory contains Markdown files documenting concepts, explanations, practical exercises, observations, and questions from the learning journey.
 
-The notes cover:
+The notes are organised by book chapter to make revision and reference easier.
+
+### Chapter 1: Introduction to Machine Learning
+
+This chapter covers:
 
 - Machine-learning fundamentals and problem understanding.
-- Python libraries and the data science ecosystem.
+- The relationship between machine learning, statistics, and artificial intelligence.
+- The Python data science ecosystem.
 - Data handling and exploration with pandas.
 - Understanding samples, features, and target labels.
-- Training and test data preparation.
-- Building and evaluating a K-Nearest Neighbors classifier.
-- Supervised learning, classification, regression, generalization, overfitting, and underfitting.
-- Consolidated chapter summaries and future learning directions.
+- Preparing training and test datasets.
+- Building and evaluating an introductory K-Nearest Neighbors classifier.
 
-The numbered daily notes are individual study records. The README provides an overview of the project rather than a day-by-day progress checklist.
+A consolidated summary and outlook are available in:
+
+`notes/chapter-1/chapter-01-summary-and-outlook.md`
+
+### Chapter 2: Supervised Learning
+
+This chapter introduces:
+
+- Classification and regression.
+- Binary and multiclass classification.
+- Generalization to unseen data.
+- Overfitting and underfitting.
+- Model complexity and dataset size.
+- Exploring sample datasets available through scikit-learn.
+
+The daily notes document the concepts and practical exercises covered during the chapter.
 
 ## Practical Work: Iris Classification
 
@@ -149,6 +178,8 @@ The Iris dataset is used as an introductory example to understand the supervised
 ### 1. Dataset Exploration
 
 Load the Iris dataset using scikit-learn and inspect its description, feature names, species names, measurement values, and target labels.
+
+The exercise introduces the relationship between samples, features, and target values.
 
 ### 2. Data Conversion and Inspection
 
@@ -189,7 +220,9 @@ Related exercise:
 
 ### 5. Making Predictions
 
-Use `predict()` to classify a new flower based on its four measurements. The predicted numerical label can be converted into a readable species name using the dataset's `target_names`.
+Use `predict()` to classify a new flower based on its four measurements.
+
+The predicted numerical label can be converted into a readable species name using the dataset's `target_names`.
 
 ### 6. Evaluating Model Performance
 
@@ -219,17 +252,63 @@ Related exercise:
 
 The current KNN experiment uses one nearest neighbor as an introductory example. Its performance is not evidence that this setting is optimal for every classification problem.
 
+## Exploring Sample Datasets
+
+As part of Chapter 2, I started exploring sample datasets provided by scikit-learn to understand different types of supervised-learning problems.
+
+The practical exercise uses two datasets.
+
+### 1. Breast Cancer Wisconsin Dataset
+
+Loaded using `load_breast_cancer()` from `sklearn.datasets`.
+
+Dataset characteristics:
+
+- 569 samples.
+- 30 numerical features per sample.
+- Two target classes: malignant and benign.
+- 212 malignant samples.
+- 357 benign samples.
+
+This dataset demonstrates a binary classification problem, where the objective is to predict a category using the input measurements.
+
+### 2. California Housing Dataset
+
+Loaded using `fetch_california_housing()` from `sklearn.datasets`.
+
+Dataset characteristics:
+
+- 20,640 samples.
+- Eight numerical input features.
+- One continuous numerical target per sample.
+- The target represents median house value in units of $100,000.
+
+The input features describe income, housing characteristics, population, and geographical location.
+
+This dataset demonstrates a regression problem, where the objective is to predict a numerical quantity.
+
+Related exercise:
+
+`sample/breast_cancer.py`
+
+The purpose of this exercise is to understand dataset structures, feature names, target values, and class distributions before applying machine-learning algorithms.
+
+Both datasets have been loaded and inspected. Model training and evaluation on these datasets are separate exercises for future learning.
+
 ## Current Learning Focus: Supervised Learning
 
-Chapter 2 introduces supervised learning and the ideas needed to understand different algorithms.
+Chapter 2 introduces supervised learning and the concepts needed to understand different machine-learning algorithms.
 
 ### Classification
 
-Classification predicts a category or class label from a set of possible outcomes. Binary classification has two classes, often called positive and negative. Multiclass classification has more than two possible classes.
+Classification predicts a category or class label from a predefined set of possible outcomes.
+
+- Binary classification has two possible classes, commonly called positive and negative.
+- Multiclass classification has more than two possible classes.
 
 ### Regression
 
-Regression predicts a numerical quantity, such as an estimated value on a continuous scale.
+Regression predicts a numerical quantity, such as an estimated income or house value.
 
 ### Generalization
 
@@ -240,25 +319,20 @@ Generalization is a model's ability to make useful predictions on new, previousl
 - **Overfitting:** A model learns training-specific details or noise and performs worse on unseen data.
 - **Underfitting:** A model is too simple to capture important patterns and performs poorly even on its training data.
 
-### Model Complexity and Data Size
+### Model Complexity and Dataset Size
 
-Model complexity needs to be considered in relation to the amount and quality of the available training data. More diverse, representative examples can help support more complex models. Repeating the same or nearly identical examples does not provide the same new information as collecting varied examples.
+Model complexity needs to be considered in relation to the amount and quality of available training data.
 
-The current Chapter 2 work is theory-focused. No new code was written for these topics in the latest study session.
+More diverse and representative examples can help support more complex models. Repeating the same or nearly identical examples does not provide the same new information as collecting varied examples.
 
-## Chapter 1 - Key Takeaways
-
-Chapter 1 introduced the foundations of a machine-learning workflow, from understanding a problem and its data to preparing a dataset, training a model, making predictions, and evaluating performance.
-
-The Iris classification exercise connected these concepts through a practical example. A consolidated summary and outlook are documented in:
-
-`notes/chapter-01-summary-and-outlook.md`
+The current Chapter 2 work focuses on understanding these theoretical concepts and exploring sample datasets before moving into further algorithm implementations.
 
 ## Project Guidelines
 
 - Keep `.venv/` out of version control. It is a local Python environment and should be excluded through `.gitignore`.
 - Never commit passwords, API keys, access tokens, or sensitive `.env` files.
-- Do not upload scanned textbook pages or redistribute copyrighted book content. Write learning notes in your own words and cite the book as the learning source.
+- Do not upload scanned textbook pages or redistribute copyrighted book content.
+- Write learning notes in my own words and cite the book as the learning source.
 - Commit useful code examples, diagrams, and generated visualisations created during the project.
 - Keep code, study notes, and larger practical projects organised in their respective directories.
 
